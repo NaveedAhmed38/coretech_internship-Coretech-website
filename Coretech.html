@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CoreTech Innovations — Transforming Vision into Reality</title>
+  <meta name="description"
+    content="CoreTech Innovations — Web Development, AI Solutions, Graphic Design, Project Management." />
+
+  <style>
+    /* ---------- VARIABLES & RESET ---------- */
+    :root {
+      --blue: #0b62d6;
+      --blue-dark: #064aa3;
+      --muted: #657786;
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --glass: rgba(255, 255, 255, 0.55);
+      --radius: 12px;
+      --shadow: 0 8px 24px rgba(11, 98, 214, 0.08);
+      --gradient: linear-gradient(135deg, var(--blue), var(--blue-dark));
+      --max-width: 1200px;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: var(--bg);
+      color: #0b1b2b;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.45;
+    }
+
+    img {
+      max-width: 100%;
+      display: block
+    }
+
+    /* ---------- PRELOADER ---------- */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: var(--gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      color: white;
+      flex-direction: column;
+      gap: 14px;
+      transition: opacity .4s ease;
+    }
+
+    .spinner {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 6px solid rgba(255, 255, 255, 0.16);
+      border-top-color: rgba(255, 255, 255, 0.9);
+      animation: spin 1s linear infinite
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    /* ---------- NAVBAR ---------- */
+    .nav-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 800;
+      backdrop-filter: blur(6px)
+    }
+
+    nav {
+      max-width: var(--max-width);
+      margin: 12px auto;
+      padding: 12px 20px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: var(--shadow);
+      transition: transform .3s ease, background .25s ease, padding .25s ease;
+    }
+
+    nav.sticky {
+      background: var(--card);
+      box-shadow: 0 12px 32px rgba(2, 20, 40, 0.08);
+      transform: translateY(0)
+    }
+
+    .logo {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      text-decoration: none;
+      color: var(--blue-dark);
+      font-weight: 700
+    }
+
+    .logo .mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800
+    }
+
+    .menu {
+      display: flex;
+      gap: 22px;
+      align-items: center
+    }
+
+    .menu a {
+      color: rgba(7, 20, 40, 0.9);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 8px;
+      transition: background .18s ease, color .18s ease
+    }
+
+    .menu a:hover {
+      background: var(--glass);
+      color: var(--blue-dark)
+    }
+
+    .cta {
+      display: inline-block;
+      background: var(--gradient);
+      color: white;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 8px 18px rgba(11, 98, 214, 0.12)
+    }
+
+    /* hamburger */
+    .hamb {
+      display: none;
+      cursor: pointer;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      align-items: center;
+      justify-content: center
+    }
+
+    .hamb .bar {
+      width: 22px;
+      height: 2px;
+      background: var(--blue-dark);
+      display: block;
+      position: relative
+    }
+
+    .hamb .bar::after,
+    .hamb .bar::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--blue-dark)
+    }
+
+    .hamb .bar::before {
+      top: -7px
+    }
+
+    .hamb .bar::after {
+      top: 7px
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      margin-top: 96px;
+      max-width: var(--max-width);
+      margin-left: auto;
+      margin-right: auto;
+      padding: 48px 20px;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 36px;
+      align-items: center
+    }
+
+    .hero-content h1 {
+      font-size: 38px;
+      margin-bottom: 16px
+    }
+
+    .tag {
+      color: var(--muted);
+      margin-bottom: 20px
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 12px
+    }
+
+    .card {
+      background: var(--card);
+      padding: 22px;
+      border-radius: 14px;
+      box-shadow: var(--shadow)
+    }
+
+    .visual {
+      height: 320px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(11, 98, 214, 0.08), rgba(6, 74, 163, 0.04));
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .visual .mock {
+      width: 88%;
+      height: 84%;
+      background: linear-gradient(135deg, #ffffff, rgba(255, 255, 255, 0.85));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-weight: 700
+    }
+
+    /* ---------- SECTIONS ---------- */
+    .section {
+      max-width: var(--max-width);
+      margin: 48px auto;
+      padding: 18px 20px
+    }
+
+    .section h2 {
+      color: var(--blue-dark);
+      margin-bottom: 10px
+    }
+
+    .lead {
+      color: var(--muted);
+      margin-bottom: 18px
+    }
+
+    /* Services grid */
+    .grid {
+      display: grid;
+      gap: 18px
+    }
+
+    .services .grid {
+      grid-template-columns: repeat(4, 1fr)
+    }
+
+    .service {
+      padding: 18px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #fff, #fbfdff);
+      border: 1px solid rgba(11, 98, 214, 0.04);
+      transition: transform .25s ease, box-shadow .25s ease
+    }
+
+    .service:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 40px rgba(11, 98, 214, 0.06)
+    }
+
+    /* Portfolio */
+    .portfolio .grid {
+      grid-template-columns: repeat(3, 1fr)
+    }
+
+    .project {
+      border-radius: 12px;
+      overflow: hidden
+    }
+
+    .project .thumb {
+      height: 180px;
+      display: block;
+      background-size: cover;
+      background-position: center
+    }
+
+    .project .meta {
+      padding: 14px;
+      background: var(--card)
+    }
+
+    /* Team */
+    .team .grid {
+      grid-template-columns: repeat(4, 1fr)
+    }
+
+    .person {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px;
+      background: var(--card);
+      border-radius: 12px
+    }
+
+    .person img {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 12px
+    }
+
+    /* Contact */
+    .contact .wrap {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 20px
+    }
+
+    .contact form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px
+    }
+
+    input,
+    textarea {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(2, 16, 40, 0.06);
+      font-size: 14px
+    }
+
+    button[type=submit] {
+      background: var(--blue-dark);
+      color: white;
+      padding: 12px;
+      border-radius: 8px;
+      border: 0;
+      font-weight: 700;
+      cursor: pointer
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 36px;
+      padding: 28px 20px;
+      background: linear-gradient(180deg, #051029, #07203e);
+      color: white
+    }
+
+    footer .inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width:1000px) {
+      .hero {
+        grid-template-columns: 1fr 360px
+      }
+
+      .services .grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .portfolio .grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .team .grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .contact .wrap {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media (max-width:700px) {
+      nav {
+        padding: 12px
+      }
+
+      .menu {
+        display: none
+      }
+
+      .hamb {
+        display: flex
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 24px
+      }
+
+      .hero-visual {
+        display: none
+      }
+
+      .services .grid,
+      .portfolio .grid,
+      .team .grid {
+        grid-template-columns: 1fr
+      }
+
+      .section {
+        padding: 16px
+      }
+
+      .logo {
+        font-size: 1.05rem
+      }
+    }
+
+    /* ---------- ANIMATION CLASSES ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .6s ease, transform .6s ease
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: none
+    }
+
+    /* small helpers */
+    .muted {
+      color: var(--muted)
+    }
+
+    .row {
+      display: flex;
+      gap: 18px;
+      align-items: center
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PRELOADER -->
+  <div id="preloader">
+    <div class="spinner"></div>
+    <div>CoreTech Innovations</div>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav-wrap">
+    <nav id="nav">
+      <a class="logo" href="#">
+        <div class="mark">CT</div>
+        <div>
+          <div>CoreTech</div>
+          <div style="font-size:12px;color:var(--muted);font-weight:600">Innovations</div>
+        </div>
+      </a>
+
+      <div class="menu" id="menu">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#team">Team</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#contact">Get in Touch</a>
+      </div>
+
+      <div class="hamb" id="hamb">
+        <span class="bar"></span>
+      </div>
+    </nav>
+
+    <!-- MOBILE OFFCANVAS MENU (simple) -->
+    <div id="mobileMenu"
+      style="position:fixed;right:-280px;top:20px;width:260px;height:calc(100% - 40px);background:var(--card);border-radius:12px;padding:18px;box-shadow:0 18px 40px rgba(2,16,40,0.08);transition:right .36s ease;z-index:900">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+        <div style="display:flex;gap:10px;align-items:center">
+          <div class="mark"
+            style="width:36px;height:36px;border-radius:8px;background:var(--gradient);color:white;display:flex;align-items:center;justify-content:center">
+            CT</div><strong>CoreTech</strong>
+        </div>
+        <button id="mobileClose" style="background:none;border:0;font-size:20px;cursor:pointer">✕</button>
+      </div>
+      <nav style="display:flex;flex-direction:column;gap:12px">
+        <a href="#home" class="mitem">Home</a>
+        <a href="#about" class="mitem">About</a>
+        <a href="#services" class="mitem">Services</a>
+        <a href="#portfolio" class="mitem">Portfolio</a>
+        <a href="#team" class="mitem">Team</a>
+        <a href="#contact" class="mitem">Contact</a>
+      </nav>
+    </div>
+
+  </div>
+
+  <!-- HERO -->
+  <header id="home" class="hero">
+    <div class="hero-content">
+      <h1 class="reveal">Transforming Vision into Reality</h1>
+      <p class="tag reveal">We build scalable web platforms, intelligent AI solutions, and polished digital experiences
+        for businesses of every size.</p>
+      <div class="hero-ctas reveal">
+        <a class="cta" href="#contact">Request a Proposal</a>
+        <a href="#portfolio"
+          style="padding:8px 12px;border-radius:8px;background:transparent;border:1px solid rgba(2,16,40,0.06);text-decoration:none;color:var(--blue-dark);font-weight:700">View
+          Portfolio</a>
+      </div>
+      <div style="margin-top:18px" class="reveal muted">Trusted by startups & enterprise teams — sample projects
+        showcased below.</div>
+    </div>
+
+    <aside class="visual card hero-visual reveal">
+      <div class="mock">Project Preview / UI Mock</div>
+    </aside>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" class="section about reveal">
+    <h2>About CoreTech Innovations</h2>
+    <p class="lead">CoreTech Innovations is a product-focused studio that helps companies turn ideas into polished
+      digital products. Our team combines design, engineering, and AI expertise to ship fast and reliably.</p>
+    <div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
+      <div>
+        <h4>Our Mission</h4>
+        <p class="muted">To enable businesses with modern technology and intelligent solutions that drive growth and
+          efficiency.</p>
+      </div>
+      <div>
+        <h4>Our Vision</h4>
+        <p class="muted">To be the trusted partner for companies looking to innovate responsibly and at scale.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section services reveal">
+    <h2>Services</h2>
+    <p class="lead">We offer end-to-end services to build, launch, and scale digital products.</p>
+
+    <div class="grid">
+      <div class="service">
+        <h3>Web Development</h3>
+        <p class="muted">Modern, responsive web apps using the latest standards and best practices.</p>
+      </div>
+      <div class="service">
+        <h3>AI Solutions</h3>
+        <p class="muted">Machine learning and AI-driven features to automate workflows and unlock insights.</p>
+      </div>
+      <div class="service">
+        <h3>Graphic Design</h3>
+        <p class="muted">Brand design, UI/UX, and visual assets that resonate with your audience.</p>
+      </div>
+      <div class="service">
+        <h3>Project Management</h3>
+        <p class="muted">Organized delivery, agile processes, and clear communication from start to finish.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" class="section portfolio reveal">
+    <h2>Portfolio</h2>
+    <p class="lead">A selection of projects that highlight our capabilities.</p>
+
+    <div class="grid">
+      <article class="project card">
+        <div class="thumb"
+          style="background-image:url('https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1200&auto=format&fit=crop&s=1')">
+        </div>
+        <div class="meta">
+          <h4>Restaurant Management System</h4>
+          <p class="muted">A complete platform for menu, orders, and billing (React + Node).</p>
+        </div>
+      </article>
+
+      <article class="project card">
+        <div class="thumb"
+          style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop&s=1')">
+        </div>
+        <div class="meta">
+          <h4>Plagiarism Detection AI</h4>
+          <p class="muted">NLP-powered system for semantic similarity detection using embeddings.</p>
+        </div>
+      </article>
+
+      <article class="project card">
+        <div class="thumb"
+          style="background-image:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop&s=1')">
+        </div>
+        <div class="meta">
+          <h4>Fintech Dashboard</h4>
+          <p class="muted">Data visualizations and analytics for financial operations.</p>
+        </div>
+      </article>
+
+      <article class="project card">
+        <div class="thumb"
+          style="background-image:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop&s=2')">
+        </div>
+        <div class="meta">
+          <h4>E-Commerce Platform</h4>
+          <p class="muted">Scalable storefront with payments and inventory management.</p>
+        </div>
+      </article>
+
+      <article class="project card">
+        <div class="thumb"
+          style="background-image:url('https://images.unsplash.com/photo-1508385082359-fd2b19e4b0b1?q=80&w=1200&auto=format&fit=crop&s=1')">
+        </div>
+        <div class="meta">
+          <h4>Marketing Site</h4>
+          <p class="muted">High-converting marketing site with SEO and performance optimizations.</p>
+        </div>
+      </article>
+
+      <article class="project card">
+        <div class="thumb"
+          style="background-image:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop&s=3')">
+        </div>
+        <div class="meta">
+          <h4>Internal Tools</h4>
+          <p class="muted">Custom admin tools for operations and reporting.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team" class="section team reveal">
+    <h2>Team</h2>
+    <p class="lead">A small team with big ambition.</p>
+
+    <div class="grid">
+      <div class="person card">
+        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop&s=1"
+          alt="Member">
+        <h4>Sanobar Naveed</h4>
+        <div class="muted">Founder & CTO</div>
+      </div>
+
+      <div class="person card">
+        <img src="https://images.unsplash.com/photo-1545996124-1f8a4b5b6f3b?q=80&w=800&auto=format&fit=crop&s=1"
+          alt="Member">
+        <h4>Sara Ahmed</h4>
+        <div class="muted">Head of Design</div>
+      </div>
+
+      <div class="person card">
+        <img src="https://images.unsplash.com/photo-1545996124-1f8a4b5b6f3b?q=80&w=800&auto=format&fit=crop&s=2"
+          alt="Member">
+        <h4>Ali Raza</h4>
+        <div class="muted">Lead Engineer</div>
+      </div>
+
+      <div class="person card">
+        <img src="https://images.unsplash.com/photo-1545996124-1f8a4b5b6f3b?q=80&w=800&auto=format&fit=crop&s=3"
+          alt="Member">
+        <h4>Amir Ali</h4>
+        <div class="muted">Project Manager</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section contact reveal">
+    <h2>Contact</h2>
+    <p class="lead">Want to work together? Send us a message.</p>
+
+    <div class="contact card wrap">
+      <form id="contactForm" onsubmit="return false">
+        <input type="text" id="name" placeholder="Your name" required />
+        <input type="email" id="email" placeholder="Your email" required />
+        <textarea id="message" placeholder="Your message" rows="6" required></textarea>
+        <div style="display:flex;gap:10px;align-items:center">
+          <button type="submit" id="sendBtn">Send Message</button>
+          <div id="formMsg" style="color:var(--muted)"></div>
+        </div>
+      </form>
+
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="font-weight:700">Our Office</div>
+        <div class="muted">Karachi, Pakistan</div>
+        <div style="height:220px;border-radius:10px;overflow:hidden;border:1px solid rgba(2,16,40,0.04)">
+          <!-- Embedded Google Map (replace src with your map) -->
+          <iframe width="100%" height="100%" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3723.123456789!2d67.000000!3d24.8607!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33e123456789%3A0xabcdef123456789!2sKarachi!5e0!3m2!1sen!2s!4v1690000000000"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="inner">
+      <div>
+        <div style="font-weight:800">CoreTech Innovations</div>
+        <div class="muted" style="font-size:13px">© 2025 CoreTech Innovations. All rights reserved.</div>
+      </div>
+      <div style="display:flex;gap:18px;align-items:center;color:#cde3ff">
+        <div>📧 naveedahmed@coretechio.com</div>
+        <div>📞 +92 3052906591</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // PRELOADER
+    window.addEventListener('load', () => {
+      const pre = document.getElementById('preloader');
+      pre.style.opacity = '0';
+      setTimeout(() => pre.style.display = 'none', 450);
+    });
+
+    // MOBILE MENU
+    const hamb = document.getElementById('hamb');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileClose = document.getElementById('mobileClose');
+    const menuLinks = document.querySelectorAll('.mitem');
+
+    hamb.addEventListener('click', () => {
+      mobileMenu.style.right = '20px';
+    });
+    mobileClose.addEventListener('click', () => {
+      mobileMenu.style.right = '-280px';
+    });
+    menuLinks.forEach(a => a.addEventListener('click', () => mobileMenu.style.right = '-280px'));
+
+    // STICKY NAV on scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) nav.classList.add('sticky'); else nav.classList.remove('sticky');
+    });
+
+    // SMOOTH SCROLL
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const id = link.getAttribute('href');
+        if (id === '#') return;
+        const el = document.querySelector(id);
+        if (!el) return;
+        window.scrollTo({ top: el.offsetTop - 70, behavior: 'smooth' });
+      });
+    });
+
+    // REVEAL ON SCROLL
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(ent => {
+        if (ent.isIntersecting) ent.target.classList.add('show');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // CONTACT FORM (frontend validation + fake submit)
+    const form = document.getElementById('contactForm');
+    const sendBtn = document.getElementById('sendBtn');
+    const formMsg = document.getElementById('formMsg');
+
+    sendBtn.addEventListener('click', () => {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if (!name || !email || !message) { formMsg.textContent = 'Please fill all fields.'; return; }
+      sendBtn.disabled = true; sendBtn.textContent = 'Sending...';
+      setTimeout(() => {
+        formMsg.textContent = 'Message sent — we will reply shortly.';
+        sendBtn.disabled = false; sendBtn.textContent = 'Send Message';
+        form.reset();
+      }, 1200);
+    });
+
+  </script>
+</body>
+
+</html>
